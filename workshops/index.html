@@ -16,6 +16,12 @@ title: International Workshops on Serverless Computing (WoSC)
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
 
+  <!-- Shared theme toggle. Same localStorage key as the edition pages, so a
+       visitor's light/dark choice carries across the whole site. In <head> so
+       the theme is set before first paint. -->
+  <link rel="stylesheet" href="{{ '/assets/css/bootstrap-icons.css' | relative_url }}">
+  <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+
   <!-- Bootstrap 3 is kept deliberately: the carousels below use BS3 markup
        (.item / data-ride), which does not work under the Bootstrap 5 used by the
        per-edition pages. Moving to BS5 means rewriting every carousel. -->
@@ -40,6 +46,24 @@ title: International Workshops on Serverless Computing (WoSC)
     .edition .meta { color: #666; }
     .no-photos { color: #999; font-size: 13px; font-style: italic; }
 
+    /* ---- Dark mode ----
+       This page is Bootstrap 3, which has no dark support at all, so every
+       surface is stated explicitly. Palette matches woais1/woais2
+       css/dark-mode.css and the site-root landing page. */
+    [data-bs-theme="dark"] body { background-color: #121212; color: #e6e6e6; }
+    [data-bs-theme="dark"] a { color: #8ab4f8; }
+    [data-bs-theme="dark"] a:hover { color: #aecbfa; }
+    [data-bs-theme="dark"] .blog-title,
+    [data-bs-theme="dark"] .edition h2 { color: #e6e6e6; }
+    [data-bs-theme="dark"] .lead,
+    [data-bs-theme="dark"] .blog-description { color: #cfd4da; }
+    [data-bs-theme="dark"] .edition { border-top-color: #333; }
+    [data-bs-theme="dark"] .edition .meta { color: #9fa6ad; }
+    [data-bs-theme="dark"] .no-photos { color: #6c757d; }
+    [data-bs-theme="dark"] .carousel-control { background-image: none; background-color: rgba(0,0,0,.35); }
+    #theme-toggle { float: right; margin-top: 8px; }
+    [data-bs-theme="dark"] #theme-toggle { color: #cfd4da; border-color: #555; background: #1c1c1c; }
+
     @media screen and (max-width: 800px) {
       .slides { -ms-flex: 75%; flex: 75%; max-width: 75%; }
     }
@@ -53,6 +77,9 @@ title: International Workshops on Serverless Computing (WoSC)
   <div class="container" style="max-width:940px !important;">
 
     <div class="blog-header">
+      <button id="theme-toggle" type="button" class="btn btn-default btn-sm"
+              data-icon-dark="bi bi-sun" data-icon-light="bi bi-moon-stars"
+              aria-label="Toggle theme"></button>
       <h1 class="blog-title">Welcome to International Workshops on Serverless Computing (WoSC)</h1>
       <p class="lead blog-description">Serverless Computing (Serverless) is emerging as a new and compelling paradigm for
         the deployment of cloud applications, and is enabled by the recent shift of enterprise application architectures

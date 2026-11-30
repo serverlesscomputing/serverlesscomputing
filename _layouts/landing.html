@@ -23,6 +23,8 @@
   <link rel="icon" type="image/x-icon" href="{{ '/favicon.ico' | relative_url }}" />
   <link rel="stylesheet" href="{{ '/assets/css/bootstrap-theme.css' | relative_url }}" />
   <link rel="stylesheet" href="{{ '/assets/css/bootstrap-icons.css' | relative_url }}" />
+  {%- comment -%} In <head> so the theme is set before first paint, as on the edition pages. {%- endcomment -%}
+  <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
   <style>
     /* Featured (current) edition: deliberately larger and visually separated from
        the grid, and the whole card is one link so it cannot be mistaken for static
@@ -56,6 +58,25 @@
       aspect-ratio: 16 / 7; display: flex; align-items: center; justify-content: center;
       background: #f1f3f5; color: #adb5bd; font-size: .85rem;
     }
+
+    /* ---- Dark mode -------------------------------------------------------
+       The vendored Bootstrap is 5.0.1, which predates native dark mode, so
+       nothing adapts on its own - each surface is overridden here. Palette is
+       taken from woais1/woais2 css/dark-mode.css so the whole site matches:
+       #121212 page, #1c1c1c raised surfaces, #e6e6e6 text, #444 borders. */
+    [data-bs-theme="dark"] body { background-color: #121212; color: #e6e6e6; }
+    [data-bs-theme="dark"] .text-muted { color: #9fa6ad !important; }
+    [data-bs-theme="dark"] .featured-card { background: #1c1c1c; box-shadow: 0 .25rem 1rem rgba(0,0,0,.5); }
+    [data-bs-theme="dark"] .featured-card:hover,
+    [data-bs-theme="dark"] .featured-card:focus-visible { box-shadow: 0 .75rem 2rem rgba(0,0,0,.7); }
+    [data-bs-theme="dark"] .card { background-color: #1c1c1c; border-color: #333; }
+    [data-bs-theme="dark"] .card .card-title a { color: #e6e6e6; }
+    [data-bs-theme="dark"] .edition-card:hover { box-shadow: 0 .5rem 1rem rgba(0,0,0,.6); }
+    [data-bs-theme="dark"] .edition-placeholder { background: #242424; color: #6c757d; }
+    [data-bs-theme="dark"] .footer.bg-light { background-color: #1c1c1c !important; }
+    [data-bs-theme="dark"] .btn-outline-secondary { color: #cfd4da; border-color: #555; }
+    [data-bs-theme="dark"] .btn-outline-secondary:hover { background-color: #2a2a2a; color: #fff; }
+    [data-bs-theme="dark"] #theme-toggle { color: #cfd4da; border-color: #555; }
   </style>
 </head>
 
@@ -64,9 +85,18 @@
 
     <div class="container px-4 px-lg-5 py-5">
 
-      <header class="mb-4">
-        <h1 class="fw-bolder mb-2">{{ site.title }}</h1>
-        <p class="text-muted mb-0">{{ site.description }}</p>
+      <header class="mb-4 d-flex justify-content-between align-items-start">
+        <div>
+          <h1 class="fw-bolder mb-2">{{ site.title }}</h1>
+          <p class="text-muted mb-0">{{ site.description }}</p>
+        </div>
+        {%- comment -%}
+          Bootstrap Icons here; the edition pages use Font Awesome. theme.js reads
+          the classes off the button so one script serves both.
+        {%- endcomment -%}
+        <button id="theme-toggle" type="button" class="btn btn-sm btn-outline-secondary ms-3 flex-shrink-0"
+                data-icon-dark="bi bi-sun" data-icon-light="bi bi-moon-stars"
+                aria-label="Toggle theme"></button>
       </header>
 
       {%- if current %}
