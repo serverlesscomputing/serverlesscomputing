@@ -1,0 +1,281 @@
+# Every edition of the workshop series, newest first.
+#
+# SINGLE SOURCE OF TRUTH. This file drives:
+#   * workshops/index.html      - the all-editions gallery page
+#   * _includes/nav.html        - the "Previous Editions" dropdown on wosc7..wosc11 pages
+#   * _layouts/landing.html     - the (optional) site root landing page
+#
+# Adding a new edition should mean adding one entry here and nothing else. The
+# hand-written woais1/ and woais2/ pages carry their own nav and are NOT generated
+# from this file - update those separately until they are converted.
+#
+# Fields:
+#   slug     directory name, also the carousel id
+#   url      site-root-relative link (note WoSC 1 lives in /wosc17/; /wosc1/ is a
+#            5-second redirect stub kept for old inbound links)
+#   name     full title as it should appear
+#   year     sort/display year
+#   date     human-readable date line
+#   venue    where it was held
+#   host     co-located conference, optional: {name, url}
+#   images   site-root-relative paths; an empty list renders a text-only card
+
+- slug: woais2
+  url: /woais2/
+  name: Second International Workshop on AI and Serverless (WoAIS) 2026
+  short: 2026 WoAIS 2
+  year: 2026
+  date: December 14, 2026
+  venue: Universitat Rovira i Virgili, Tarragona, Spain (hybrid)
+  host:
+    name: 27th ACM/IFIP International Middleware Conference
+    url: https://middleware-conf.github.io/2026/
+  current: true
+  images:
+    - /woais2/banner.jpg
+
+- slug: woais1
+  url: /woais1/
+  name: First International Workshop on AI and Serverless (WoAIS) 2026
+  short: 2026 WoAIS 1
+  year: 2026
+  date: June 23, 2026
+  venue: Lisbon, Portugal (hybrid)
+  host:
+    name: 20th ACM International Conference on Distributed and Event-based Systems (DEBS 2026)
+    url: https://2026.debs.org/
+  images:
+    - /woais1/banner.jpg
+
+- slug: wosc11
+  url: /wosc11/
+  name: 11th International Workshop on Serverless Computing (WoSC) 2025
+  short: 2025 WoSC 11
+  year: 2025
+  date: December 2025
+  venue: Vanderbilt University, Nashville, TN, USA
+  host:
+    name: ACM/IFIP Middleware 2025
+    url: https://middleware-conf.github.io/2025/
+  images:
+    - /wosc11/images/banner.png
+
+- slug: woscx4
+  url: /woscx4/
+  name: Fourth International Workshop on Serverless Computing Experience (WoSCx4) 2025
+  short: 2025 WoSCx4
+  year: 2025
+  date: "June 17, 2025 (3pm Europe / 9am US East Coast)"
+  venue: Virtual only
+  images: []
+
+- slug: wosc10
+  url: /wosc10/
+  name: 10th International Workshop on Serverless Computing (WoSC) 2024
+  short: 2024 WoSC 10
+  year: 2024
+  date: December 2-6, 2024
+  venue: The Hong Kong Polytechnic University, Hong Kong, China
+  host:
+    name: ACM/IFIP Middleware 2024
+    url: https://middleware-conf.github.io/2024/
+  images:
+    - /wosc10/images/banner.png
+
+- slug: woscx3
+  url: /woscx3/
+  name: Third International Workshop on Serverless Computing Experience (WoSCx3) 2024
+  short: 2024 WoSCx3
+  year: 2024
+  date: "June 19, 2024 (3pm Zurich / 9am US East Coast)"
+  venue: Virtual only
+  images: []
+
+- slug: wosc9
+  url: /wosc9/
+  name: 9th International Workshop on Serverless Computing (WoSC) 2023
+  short: 2023 WoSC 9
+  year: 2023
+  date: December 11-15, 2023
+  venue: DAMSLab, Department of Arts, University of Bologna, Italy
+  host:
+    name: ACM/IFIP International Middleware Conference
+    url: https://middleware-conf.github.io/2023/
+  images:
+    - /workshops/wosc9a.jpg
+    - /workshops/wosc9b.jpg
+    - /workshops/wosc9c.jpg
+    - /workshops/wosc9d.jpg
+    - /workshops/wosc9e.jpg
+
+- slug: woscx2
+  url: /woscx2/
+  name: Second International Workshop on Serverless Computing Experience (WoSCx2) 2023
+  short: 2023 WoSCx2
+  year: 2023
+  date: June 22-23, 2023
+  venue: Virtual only
+  images:
+    - /workshops/woscx2a.jpg
+    - /workshops/woscx2b.jpg
+
+- slug: wosc8
+  url: /wosc8/
+  name: 8th International Workshop on Serverless Computing (WoSC) 2022
+  short: 2022 WoSC 8
+  year: 2022
+  date: November 7-11, 2022
+  venue: Québec, Canada
+  host:
+    name: ACM/IFIP International Middleware Conference
+    url: https://middleware-conf.github.io/2022/
+  images:
+    - /workshops/wosc8a.jpg
+    - /workshops/wosc8b.jpg
+
+- slug: woscx1
+  url: /woscx1/
+  name: First Workshop on Serverless Computing Online Experience/Exchange (WoSCx1) 2022
+  short: 2022 WoSCx1
+  year: 2022
+  date: June 16, 2022
+  venue: Virtual only
+  images:
+    - /woscx1/gallery/screenshot1.png
+    - /woscx1/gallery/screenshot3.png
+    - /woscx1/gallery/screenshot4.png
+    - /woscx1/gallery/screenshot5.png
+    - /woscx1/gallery/screenshot6.png
+    - /woscx1/gallery/screenshot7.png
+    - /woscx1/gallery/screenshot8.png
+    - /woscx1/gallery/screenshot9.png
+    - /woscx1/gallery/screenshot10.png
+
+- slug: wosc7
+  url: /wosc7/
+  name: Seventh International Workshop on Serverless Computing (WoSC) 2021
+  short: 2021 WoSC 7
+  year: 2021
+  date: Tuesday, December 7, 2021
+  venue: Virtual only
+  host:
+    name: 22nd ACM/IFIP International Middleware Conference, Dec 6-10, 2021
+    url: https://middleware-conf.github.io/2021/
+  images:
+    - /wosc7/gallery/screenshot1.png
+    - /wosc7/gallery/screenshot2.png
+    - /wosc7/gallery/screenshot3.png
+    - /wosc7/gallery/screenshot4.png
+    - /wosc7/gallery/screenshot5.png
+    - /wosc7/gallery/screenshot6.png
+    - /wosc7/gallery/screenshot7.png
+    - /wosc7/gallery/screenshot8.png
+    - /wosc7/gallery/screenshot9.png
+    - /wosc7/gallery/screenshot10.png
+    - /wosc7/gallery/screenshot11.png
+    - /wosc7/gallery/screenshot12.png
+    - /wosc7/gallery/screenshot13.png
+
+- slug: wosc6
+  url: /wosc6/
+  name: Sixth International Workshop on Serverless Computing (WoSC) 2020
+  short: 2020 WoSC 6
+  year: 2020
+  date: Tuesday, December 8, 2020
+  venue: Virtual only
+  host:
+    name: ACM/IFIP International Middleware Conference
+    url: https://middleware-conf.github.io/2020/
+  images:
+    - /wosc6/gallery/screenshot1.png
+    - /wosc6/gallery/screenshot2.png
+    - /wosc6/gallery/screenshot3.png
+    - /wosc6/gallery/screenshot4.png
+    - /wosc6/gallery/screenshot5.png
+    - /wosc6/gallery/screenshot6.png
+    - /wosc6/gallery/screenshot7.png
+
+- slug: wosc5
+  url: /wosc5/
+  name: Fifth International Workshop on Serverless Computing (WoSC) 2019
+  short: 2019 WoSC 5
+  year: 2019
+  date: Monday, December 9, 2019
+  venue: UC Davis, CA, USA
+  host:
+    name: 20th ACM/IFIP International Middleware Conference
+    url: https://middleware-conf.github.io/2019/
+  images:
+    - /wosc5/gallery/media/large/20191209_090058.jpg
+    - /wosc5/gallery/media/large/IMG_20191209_091001.jpg
+    - /wosc5/gallery/media/large/IMG_20191209_095549.jpg
+    - /wosc5/gallery/media/large/IMG_20191209_100052.jpg
+    - /wosc5/gallery/media/large/20191209_164657_HDR.jpg
+    - /wosc5/gallery/media/large/20191209_165100.jpg
+    - /wosc5/gallery/media/large/20191209_165537.jpg
+    - /wosc5/gallery/media/large/20191209_170140.jpg
+    - /wosc5/gallery/media/large/20191209_153216_HDR.jpg
+    - /wosc5/gallery/media/large/20191209_164312_HDR.jpg
+
+- slug: wosc4
+  url: /wosc4/
+  name: Fourth International Workshop on Serverless Computing (WoSC) 2018
+  short: 2018 WoSC 4
+  year: 2018
+  date: Thursday, December 20, 2018
+  venue: Zurich, Switzerland
+  host:
+    name: 11th IEEE/ACM UCC and 5th IEEE/ACM BDCAT
+    url: https://www.ucc-conference.org/
+  images:
+    - /wosc4/gallery/media/large/IMG_20181220_102649.jpg
+    - /wosc4/gallery/media/large/IMG_20181220_113804.jpg
+    - /wosc4/gallery/media/large/IMG_20181220_115535.jpg
+    - /wosc4/gallery/media/large/IMG_20181220_123852.jpg
+    - /wosc4/gallery/media/large/IMG_20181220_124010.jpg
+
+- slug: wosc3
+  url: /wosc3/
+  name: Third International Workshop on Serverless Computing (WoSC) 2018
+  short: 2018 WoSC 3
+  year: 2018
+  date: Monday, July 2, 2018
+  venue: San Francisco, CA, USA
+  host:
+    name: IEEE CLOUD 2018
+    url: https://conferences.computer.org/cloud/2018/
+  images:
+    - /wosc3/gallery/media/large/IMG_3827.jpg
+    - /wosc3/gallery/media/large/IMG_20180702_085737.jpg
+    - /wosc3/gallery/media/large/IMG_3828.jpg
+    - /wosc3/gallery/media/large/IMG_3836.jpg
+
+- slug: wosc2
+  url: /wosc2/
+  name: Second International Workshop on Serverless Computing (WoSC) 2017
+  short: 2017 WoSC 2
+  year: 2017
+  date: Tuesday, December 12, 2017
+  venue: Las Vegas, NV, USA
+  host:
+    name: ACM/IFIP Middleware 2017
+    url: https://middleware-conf.github.io/2017/
+  images:
+    - /wosc2/gallery/media/large/IMG_20171212_083021.jpg
+    - /wosc2/gallery/media/large/IMG_20171212_090135.jpg
+    - /wosc2/gallery/media/large/IMG_20171212_091306.jpg
+
+- slug: wosc17
+  url: /wosc17/
+  name: First International Workshop on Serverless Computing (WoSC) 2017
+  short: 2017 WoSC 1
+  year: 2017
+  date: Monday, June 5, 2017
+  venue: Atlanta, GA, USA
+  host:
+    name: ICDCS 2017
+    url: https://icdcs2017.gatech.edu/
+  images:
+    - /wosc17/gallery/media/large/06-panel-18948855_1438462649575651_1797341340_o.jpg
+    - /wosc17/gallery/media/large/06-panel-IMG_20170605_162928.jpg
+    - /wosc17/gallery/media/large/06-panel-IMG_20170605_162932.jpg

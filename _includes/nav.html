@@ -9,9 +9,14 @@
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" id="navbarDropdownBlog" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ link.name }}</a>
           <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownBlog">
-              {%- for menu_link in link.menu -%}
-              <li><a class="dropdown-item" href="{{ menu_link.relative_url | prepend: site.baseurl }}">{{ menu_link.name }}</a></li>
+              {%- comment -%} Editions come from _data/editions.yml - do not hard-code them here. {%- endcomment -%}
+              {%- for ed in site.data.editions -%}
+              {%- unless ed.slug == page.edition -%}
+              <li><a class="dropdown-item" href="{{ ed.url | relative_url }}">{{ ed.short }}</a></li>
+              {%- endunless -%}
               {%- endfor -%}
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="{{ '/workshops/' | relative_url }}">All editions</a></li>
           </ul>
       </li>
         {%- else -%}

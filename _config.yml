@@ -138,41 +138,8 @@ wosc:
     - name: Best Paper
       relative_url: /best_paper
     - name: Previous Editions
-      menu:
-        - name: 2026 WoAIS 2
-          relative_url: /woais2
-        - name: 2026 WoAIS 1
-          relative_url: /woais1
-        - name: 2025 WoSC 11
-          relative_url: /wosc11
-        - name: 2025 WoSCx4
-          relative_url: /woscx4
-        - name: 2024 WoSC 10
-          relative_url: /wosc10
-        - name: 2024 WoSCx3
-          relative_url: /woscx3
-        - name: 2023 WoSC 9
-          relative_url: /wosc9
-        - name: 2023 WoSCx2
-          relative_url: /woscx2
-        - name: 2022 WoSC 8
-          relative_url: /wosc8
-        - name: 2022 WoSCx1
-          relative_url: /woscx1
-        - name: 2021 WoSC 7
-          relative_url: /wosc7
-        - name: 2020 WoSC 6
-          relative_url: /wosc6
-        - name: 2019 WoSC 5
-          relative_url: /wosc5
-        - name: 2018 WoSC 4
-          relative_url: /wosc4
-        - name: 2018 WoSC 3
-          relative_url: /wosc3
-        - name: 2017 WoSC 2
-          relative_url: /wosc2
-        - name: 2017 WoSC 1
-          relative_url: /wosc1
+      # Editions live in _data/editions.yml; this flag just renders the dropdown.
+      menu: true
   date_format: "%b %-d, %Y"
   social_links:
     twitter: ""
