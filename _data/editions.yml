@@ -90,7 +90,8 @@
   year: 2024
   date: "June 19, 2024 (3pm Zurich / 9am US East Coast)"
   venue: Virtual only
-  images: []
+  images:
+    - /woscx3/banner.jpg
 
 - slug: wosc9
   url: /wosc9/
