@@ -120,8 +120,8 @@ defaults:
       permalink: "wosc11/:collection/:title"
 
 wosc:
-  current_edition: woais1
-  current_edition_number: 1
+  current_edition: woais2
+  current_edition_number: 2
   best_paper_edition_numbers:
     - 9
   links:
@@ -139,9 +139,15 @@ wosc:
       relative_url: /best_paper
     - name: Previous Editions
       menu:
+        - name: 2026 WoAIS 2
+          relative_url: /woais2
+        - name: 2026 WoAIS 1
+          relative_url: /woais1
+        - name: 2025 WoSC 11
+          relative_url: /wosc11
         - name: 2025 WoSCx4
           relative_url: /woscx4
-        - name: 2024 WoSC10
+        - name: 2024 WoSC 10
           relative_url: /wosc10
         - name: 2024 WoSCx3
           relative_url: /woscx3
