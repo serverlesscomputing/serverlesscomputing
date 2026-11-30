@@ -130,7 +130,11 @@
       {%- comment -%} Secondary links sit outside the card so they are not nested anchors. {%- endcomment -%}
       <p class="mb-5">
         <a class="btn btn-primary" href="{{ current.url | append: 'program.html' | relative_url }}">Program</a>
-        <a class="btn btn-outline-secondary ms-2" href="{{ current.url | append: 'cfp/' | relative_url }}">Call for Papers</a>
+        {%- comment -%}
+          Matches the edition page: papers are decided, demo slots are still open,
+          so this points at the CFP's "Other submissions" section rather than its top.
+        {%- endcomment -%}
+        <a class="btn btn-outline-secondary ms-2" href="{{ current.url | append: 'cfp/index.html#other' | relative_url }}">Call for Demos</a>
         {%- if current.host %}
         <a class="btn btn-link ms-2" href="{{ current.host.url }}">{{ current.host.name }}</a>
         {%- endif %}
