@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 {%- comment -%}
-  Site-root landing page: the current edition up front, every past edition below.
+  Site-root landing page: the current edition featured large, every past edition below.
 
   NOT LIVE by default. index.md still uses `layout: root`, which is the meta-refresh
   redirect. To switch the root from redirect to this page, change one line in index.md:
@@ -24,75 +24,123 @@
   <link rel="stylesheet" href="{{ '/assets/css/bootstrap-theme.css' | relative_url }}" />
   <link rel="stylesheet" href="{{ '/assets/css/bootstrap-icons.css' | relative_url }}" />
   <style>
-    .hero { background: #212529; color: #fff; padding: 3.5rem 0; }
-    .hero a { color: #fff; }
-    .edition-card { height: 100%; }
-    .edition-card .card-title { font-size: 1.05rem; }
+    /* Featured (current) edition: deliberately larger and visually separated from
+       the grid, and the whole card is one link so it cannot be mistaken for static
+       artwork. Hover/focus lift it to signal that. */
+    .featured-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      border: 2px solid var(--bs-primary, #0d6efd);
+      border-radius: .75rem;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 .25rem 1rem rgba(0, 0, 0, .08);
+      transition: box-shadow .15s ease-in-out, transform .15s ease-in-out;
+    }
+    .featured-card:hover,
+    .featured-card:focus-visible {
+      box-shadow: 0 .75rem 2rem rgba(0, 0, 0, .16);
+      transform: translateY(-3px);
+      color: inherit;
+    }
+    .featured-card:hover .featured-cta { text-decoration: underline; }
+    .featured-img { width: 100%; height: 100%; min-height: 230px; object-fit: cover; display: block; }
+    .featured-cta { font-weight: 600; }
+    .eyebrow { letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; font-weight: 700; }
+
+    .edition-card { height: 100%; transition: box-shadow .15s ease-in-out, transform .15s ease-in-out; }
+    .edition-card:hover { box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .12); transform: translateY(-2px); }
     .edition-card .card-img-top { aspect-ratio: 16 / 7; object-fit: cover; background: #f1f3f5; }
-    .edition-placeholder { aspect-ratio: 16 / 7; display: flex; align-items: center;
-      justify-content: center; background: #f1f3f5; color: #adb5bd; font-size: .85rem; }
+    .edition-placeholder {
+      aspect-ratio: 16 / 7; display: flex; align-items: center; justify-content: center;
+      background: #f1f3f5; color: #adb5bd; font-size: .85rem;
+    }
   </style>
 </head>
 
 <body class="d-flex flex-column min-vh-100">
   <main class="flex-shrink-0">
 
-    {%- if current %}
-    <section class="hero">
-      <div class="container px-4 px-lg-5">
-        <p class="text-uppercase small mb-2 text-white-50">Current edition</p>
-        <h1 class="display-5 fw-bolder mb-3">
-          <a class="text-decoration-none" href="{{ current.url | relative_url }}">{{ current.name }}</a>
-        </h1>
-        <p class="fs-5 mb-1">{{ current.date }}{% if current.venue %} &mdash; {{ current.venue }}{% endif %}</p>
-        {%- if current.host %}
-        <p class="fs-6 text-white-50">Part of <a href="{{ current.host.url }}">{{ current.host.name }}</a></p>
-        {%- endif %}
-        <div class="mt-4">
-          <a class="btn btn-light btn-lg px-4 me-sm-3" href="{{ current.url | relative_url }}">Workshop site</a>
-          <a class="btn btn-outline-light btn-lg px-4" href="{{ current.url | append: 'program.html' | relative_url }}">Program</a>
+    <div class="container px-4 px-lg-5 py-5">
+
+      <header class="mb-4">
+        <h1 class="fw-bolder mb-2">{{ site.title }}</h1>
+        <p class="text-muted mb-0">{{ site.description }}</p>
+      </header>
+
+      {%- if current %}
+      {%- assign cimg = current.images | size %}
+      <a class="featured-card mb-3" href="{{ current.url | relative_url }}"
+         aria-label="{{ current.name }} — workshop site">
+        <div class="row g-0 align-items-stretch">
+          {%- if cimg > 0 %}
+          <div class="col-lg-7">
+            <img class="featured-img" src="{{ current.images | first | relative_url }}"
+                 alt="{{ current.short }}">
+          </div>
+          {%- endif %}
+          <div class="{% if cimg > 0 %}col-lg-5{% else %}col-12{% endif %} p-4 p-lg-5">
+            <p class="eyebrow text-primary mb-2">Next workshop</p>
+            <h2 class="fw-bolder mb-3">{{ current.name }}</h2>
+            <p class="fs-5 mb-1">{{ current.date }}</p>
+            {%- if current.venue %}<p class="text-muted mb-2">{{ current.venue }}</p>{% endif %}
+            {%- comment -%}
+              Host is plain text, not a link: this whole card is an <a>, and a nested
+              anchor would be invalid HTML. The host link lives in the row below.
+            {%- endcomment -%}
+            {%- if current.host %}<p class="text-muted small mb-3">Part of {{ current.host.name }}</p>{% endif %}
+            <span class="featured-cta text-primary">
+              Visit the workshop site <i class="bi bi-arrow-right"></i>
+            </span>
+          </div>
         </div>
-      </div>
-    </section>
-    {%- endif %}
+      </a>
 
-    <section class="py-5">
-      <div class="container px-4 px-lg-5">
-        <h2 class="mb-2">All editions</h2>
-        <p class="text-muted mb-4">
-          Since 2017 the series has run as the International Workshop on Serverless Computing (WoSC),
-          its online Experience/Exchange editions (WoSCx), and since 2026 the International Workshop
-          on AI and Serverless (WoAIS). See the
-          <a href="{{ '/workshops/' | relative_url }}">photo gallery</a> for every edition, or
-          <a href="https://groups.google.com/d/forum/future-compute">join the mailing list</a> for
-          future calls for papers.
-        </p>
+      {%- comment -%} Secondary links sit outside the card so they are not nested anchors. {%- endcomment -%}
+      <p class="mb-5">
+        <a class="btn btn-primary" href="{{ current.url | append: 'program.html' | relative_url }}">Program</a>
+        <a class="btn btn-outline-secondary ms-2" href="{{ current.url | append: 'cfp/' | relative_url }}">Call for Papers</a>
+        {%- if current.host %}
+        <a class="btn btn-link ms-2" href="{{ current.host.url }}">{{ current.host.name }}</a>
+        {%- endif %}
+      </p>
+      {%- endif %}
 
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-          {%- for ed in past %}
-          {%- assign nimg = ed.images | size %}
-          <div class="col">
-            <div class="card edition-card">
-              {%- if nimg > 0 %}
-              <img class="card-img-top" src="{{ ed.images | first | relative_url }}" alt="{{ ed.short }}">
-              {%- else %}
-              <div class="edition-placeholder">No photos yet</div>
-              {%- endif %}
-              <div class="card-body">
-                <h3 class="card-title h6">
-                  <a class="stretched-link text-decoration-none" href="{{ ed.url | relative_url }}">{{ ed.name }}</a>
-                </h3>
-                <p class="card-text small text-muted mb-0">
-                  {{ ed.date }}{% if ed.venue %}<br />{{ ed.venue }}{% endif %}
-                </p>
-              </div>
+      <h2 class="h4 mb-2">Previous editions</h2>
+      <p class="text-muted mb-4">
+        Since 2017 the series has run as the International Workshop on Serverless Computing (WoSC),
+        its online Experience/Exchange editions (WoSCx), and since 2026 the International Workshop
+        on AI and Serverless (WoAIS). See the
+        <a href="{{ '/workshops/' | relative_url }}">photo gallery</a> for every edition, or
+        <a href="https://groups.google.com/d/forum/future-compute">join the mailing list</a> for
+        future calls for papers.
+      </p>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {%- for ed in past %}
+        {%- assign nimg = ed.images | size %}
+        <div class="col">
+          <div class="card edition-card">
+            {%- if nimg > 0 %}
+            <img class="card-img-top" src="{{ ed.images | first | relative_url }}" alt="{{ ed.short }}">
+            {%- else %}
+            <div class="edition-placeholder">No photos yet</div>
+            {%- endif %}
+            <div class="card-body">
+              <h3 class="card-title h6">
+                <a class="stretched-link text-decoration-none" href="{{ ed.url | relative_url }}">{{ ed.name }}</a>
+              </h3>
+              <p class="card-text small text-muted mb-0">
+                {{ ed.date }}{% if ed.venue %}<br />{{ ed.venue }}{% endif %}
+              </p>
             </div>
           </div>
-          {%- endfor %}
         </div>
+        {%- endfor %}
       </div>
-    </section>
 
+    </div>
   </main>
 
   <footer class="footer mt-auto py-4 bg-light">

@@ -1,3 +1,3 @@
 ---
-layout: root
+layout: landing
 ---
