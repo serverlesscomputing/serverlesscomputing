@@ -84,16 +84,15 @@
       <h1 class="mb-4">Talks</h1>
 
       <p class="lead">
-        The 12 papers accepted to WoAIS2 (Second International Workshop on AI and Serverless, 2026), in
-        presentation order. See the <a href="program.html">preliminary program</a> for the full schedule.
+        The 12 papers accepted to WoAIS2 (Second International Workshop on AI and Serverless, 2026).
+        See the <a href="program.html">preliminary program</a> for the running order and session times.
       </p>
 
       <div class="alert alert-warning" role="alert">
-        <strong>Session assignment is preliminary</strong> and may still be adjusted. Author lists are as
-        submitted; the presenting author for each paper is being confirmed.
+        Author lists are as submitted. Session assignment is set out on the
+        <a href="program.html">program</a> page and is still preliminary.
       </div>
 
-      <h2 class="mt-5 mb-4">Session 1 &mdash; Opening &amp; Keynote 1: Agentic AI Meets Serverless <span class="text-muted">(8:30–10:00)</span></h2>
 
       <h3 id="p1">Is Serverless a Misfit for Agentic AI?</h3>
 
@@ -118,7 +117,6 @@
       </p>
 
       <hr class="bg-dark border-2 border-top border-dark mb-5 mt-5" />
-      <h2 class="mt-5 mb-4">Session 2 &mdash; LLM Workflows, Routing and Composition <span class="text-muted">(10:30–12:00)</span></h2>
 
       <h3 id="p3">Toward Spec-Driven Generation of Serverless Workflows with LLMs</h3>
 
@@ -167,7 +165,6 @@
       </p>
 
       <hr class="bg-dark border-2 border-top border-dark mb-5 mt-5" />
-      <h2 class="mt-5 mb-4">Session 3 &mdash; Serverless AI Workloads, Efficiency and Privacy <span class="text-muted">(13:00–14:30)</span></h2>
 
       <h3 id="p7">LLM Fine-Tuning Workloads: Characterization, Challenges, and Opportunities for Serverless AI</h3>
 
@@ -193,31 +190,6 @@
 
       <hr class="bg-dark border-2 border-top border-dark mb-5 mt-5" />
 
-      <h3 id="p11">Towards Energy-Efficient Serverless Computing with Hardware Isolation</h3>
-
-      <p class="lead">
-        <strong>Serverless computing provides just-in-time infrastructure provisioning with rapid elasticity and a finely-grained pricing model. As full control of resource allocation is in the hands of the cloud provider and applications only consume resources when they actually perform work, we believe that serverless computing is uniquely positioned to maximize energy efficiency. However, the focus of current serverless platforms is to run hundreds or thousands of serverless functions from different tenants on traditional server hardware, requiring expensive software isolation mechanisms and a high degree of overprovisioning, i.e., idle servers, to anticipate load spikes. With shared caches, high clock frequencies, and many-core architectures, servers today are optimized for large, singular workloads but <em>not</em> to run thousands of isolated functions. In this vision paper, we propose rethinking the serverless hardware architecture to align it with the requirements of serverless software. Specifically, we propose using hardware isolation with individual processors per function instead of software isolation resulting in a serverless hardware stack that consumes energy only when an application actually performs work. In a preliminary evaluation with real hardware and a typical serverless workload, we find that this could reduce energy consumption overheads by 90.63 % or an average 70.8 MW.</strong>
-      </p>
-
-      <p class="lead">
-        <strong>Natalie Carl (Technische Universität Berlin); Tobias Pfandzelter (Unaffiliated); David Bermbach (Technische Universität Berlin)</strong>
-      </p>
-
-      <hr class="bg-dark border-2 border-top border-dark mb-5 mt-5" />
-
-      <h3 id="p12">How Much Do Co-Located Containers Really Share? A Pairwise Measurement Study</h3>
-
-      <p class="lead">
-        <strong>This paper investigates how much memory saving can be attained in contemporary container platforms by keeping consecutive versions of one image resident on the same node — as they might in a blue-green deployment where different tenants are pinned to the version they were validated against. The expectation is that images built from overlapping layers let the kernel back them with a single physical copy. That expectation has never been verified for a specific pair of instances, and standard metrics cannot verify it: Proportional Set Size (PSS) divides a page’s cost by its mapcount, and so reports sharing with any process on the host rather than with the neighbour a scheduler is reasoning about. We measure it directly, intersecting the resident page frames of two named containers through the kernel’s pagemap interface. Between two consecutive builds of a multi-tenant Java-based application, whose application layers are byte-identical, the instances share 2.4 MiB of mapped memory — under half a percent of either one’s resident footprint. A static analysis of roughly 100 releases each of two widely-used Java applications finds that most consecutive release pairs share no image snapshot whatsoever. The cause is structural rather than semantic. A container runtime names each unpacked layer by the hash chain of every layer beneath it, so a metadata-only difference early in the stack gives byte-identical files above it fresh inodes, and the kernel cannot deduplicate them. In current mainstream container platforms, memory should thus be budgeted per container version, without a sharing discount. Existing proposals that key the storage of container images on content rather than on layer position deserve consideration as a way out.</strong>
-      </p>
-
-      <p class="lead">
-        <strong>Hanlin Wu, Eddy Truyen, Wouter Joosen (KU Leuven)</strong>
-      </p>
-
-      <hr class="bg-dark border-2 border-top border-dark mb-5 mt-5" />
-      <h2 class="mt-5 mb-4">Session 4 &mdash; Serverless Platforms and Execution Semantics, with Keynote 2 <span class="text-muted">(15:00–16:30)</span></h2>
-
       <h3 id="p9">Towards Stateful Serverless Via Suspension: First Steps by AWS Lambda MicroVMs</h3>
 
       <p class="lead">
@@ -238,6 +210,30 @@
 
       <p class="lead">
         <strong>Jonas Heisterberg, Sebastian Koch, Trever Schirmer, David Bermbach (Technische Universität Berlin)</strong>
+      </p>
+
+      <hr class="bg-dark border-2 border-top border-dark mb-5 mt-5" />
+
+      <h3 id="p11">Towards Energy-Efficient Serverless Computing with Hardware Isolation</h3>
+
+      <p class="lead">
+        <strong>Serverless computing provides just-in-time infrastructure provisioning with rapid elasticity and a finely-grained pricing model. As full control of resource allocation is in the hands of the cloud provider and applications only consume resources when they actually perform work, we believe that serverless computing is uniquely positioned to maximize energy efficiency. However, the focus of current serverless platforms is to run hundreds or thousands of serverless functions from different tenants on traditional server hardware, requiring expensive software isolation mechanisms and a high degree of overprovisioning, i.e., idle servers, to anticipate load spikes. With shared caches, high clock frequencies, and many-core architectures, servers today are optimized for large, singular workloads but <em>not</em> to run thousands of isolated functions. In this vision paper, we propose rethinking the serverless hardware architecture to align it with the requirements of serverless software. Specifically, we propose using hardware isolation with individual processors per function instead of software isolation resulting in a serverless hardware stack that consumes energy only when an application actually performs work. In a preliminary evaluation with real hardware and a typical serverless workload, we find that this could reduce energy consumption overheads by 90.63 % or an average 70.8 MW.</strong>
+      </p>
+
+      <p class="lead">
+        <strong>Natalie Carl (Technische Universität Berlin); Tobias Pfandzelter (Unaffiliated); David Bermbach (Technische Universität Berlin)</strong>
+      </p>
+
+      <hr class="bg-dark border-2 border-top border-dark mb-5 mt-5" />
+
+      <h3 id="p12">How Much Do Co-Located Containers Really Share? A Pairwise Measurement Study</h3>
+
+      <p class="lead">
+        <strong>This paper investigates how much memory saving can be attained in contemporary container platforms by keeping consecutive versions of one image resident on the same node — as they might in a blue-green deployment where different tenants are pinned to the version they were validated against. The expectation is that images built from overlapping layers let the kernel back them with a single physical copy. That expectation has never been verified for a specific pair of instances, and standard metrics cannot verify it: Proportional Set Size (PSS) divides a page’s cost by its mapcount, and so reports sharing with any process on the host rather than with the neighbour a scheduler is reasoning about. We measure it directly, intersecting the resident page frames of two named containers through the kernel’s pagemap interface. Between two consecutive builds of a multi-tenant Java-based application, whose application layers are byte-identical, the instances share 2.4 MiB of mapped memory — under half a percent of either one’s resident footprint. A static analysis of roughly 100 releases each of two widely-used Java applications finds that most consecutive release pairs share no image snapshot whatsoever. The cause is structural rather than semantic. A container runtime names each unpacked layer by the hash chain of every layer beneath it, so a metadata-only difference early in the stack gives byte-identical files above it fresh inodes, and the kernel cannot deduplicate them. In current mainstream container platforms, memory should thus be budgeted per container version, without a sharing discount. Existing proposals that key the storage of container images on content rather than on layer position deserve consideration as a way out.</strong>
+      </p>
+
+      <p class="lead">
+        <strong>Hanlin Wu, Eddy Truyen, Wouter Joosen (KU Leuven)</strong>
       </p>
     </div>
   </section>
