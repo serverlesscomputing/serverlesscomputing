@@ -67,7 +67,8 @@
   year: 2025
   date: "June 17, 2025 (3pm Europe / 9am US East Coast)"
   venue: Virtual only
-  images: []
+  images:
+    - /woscx4/banner.jpg
 
 - slug: wosc10
   url: /wosc10/
