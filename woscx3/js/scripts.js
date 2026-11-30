@@ -7,24 +7,30 @@ window.addEventListener('DOMContentLoaded', event => {
 
     const sidebarWrapper = document.getElementById('sidebar-wrapper');
     let scrollToTopVisible = false;
-    // Closes the sidebar menu
+    // Closes the sidebar menu.
+    // These pages use a standard Bootstrap navbar, not the sidebar this theme
+    // shipped with, so #sidebar-wrapper / .menu-toggle are absent. Without the
+    // guard, line 12 threw "menuToggle is null" and aborted the whole handler -
+    // which silently broke the scroll-to-top button further down.
     const menuToggle = document.body.querySelector('.menu-toggle');
-    menuToggle.addEventListener('click', event => {
-        event.preventDefault();
-        sidebarWrapper.classList.toggle('active');
-        _toggleMenuIcon();
-        menuToggle.classList.toggle('active');
-    })
-
-    // Closes responsive menu when a scroll trigger link is clicked
-    var scrollTriggerList = [].slice.call(document.querySelectorAll('#sidebar-wrapper .js-scroll-trigger'));
-    scrollTriggerList.map(scrollTrigger => {
-        scrollTrigger.addEventListener('click', () => {
-            sidebarWrapper.classList.remove('active');
-            menuToggle.classList.remove('active');
+    if (menuToggle && sidebarWrapper) {
+        menuToggle.addEventListener('click', event => {
+            event.preventDefault();
+            sidebarWrapper.classList.toggle('active');
             _toggleMenuIcon();
+            menuToggle.classList.toggle('active');
         })
-    });
+
+        // Closes responsive menu when a scroll trigger link is clicked
+        var scrollTriggerList = [].slice.call(document.querySelectorAll('#sidebar-wrapper .js-scroll-trigger'));
+        scrollTriggerList.map(scrollTrigger => {
+            scrollTrigger.addEventListener('click', () => {
+                sidebarWrapper.classList.remove('active');
+                menuToggle.classList.remove('active');
+                _toggleMenuIcon();
+            })
+        })
+    }
 
     function _toggleMenuIcon() {
         const menuToggleBars = document.body.querySelector('.menu-toggle > .fa-bars');
@@ -42,6 +48,7 @@ window.addEventListener('DOMContentLoaded', event => {
     // Scroll to top button appear
     document.addEventListener('scroll', () => {
         const scrollToTop = document.body.querySelector('.scroll-to-top');
+        if (!scrollToTop) { return; }
         if (document.documentElement.scrollTop > 100) {
             if (!scrollToTopVisible) {
                 fadeIn(scrollToTop);
