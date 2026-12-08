@@ -134,7 +134,7 @@ title: International Workshops on Serverless Computing (WoSC)
         <div class="{% if nimg > 0 %}column{% else %}column-wide{% endif %}">
           <h2><a href="{{ ed.url | relative_url }}">{{ ed.name }}</a></h2>
           <p class="lead blog-description meta">
-            {{ ed.date }}{% if ed.venue %} &mdash; {{ ed.venue }}{% endif %}
+            {{ ed.date }}{% if ed.venue %} - {{ ed.venue }}{% endif %}
             {%- if ed.host %}<br />Part of <a href="{{ ed.host.url }}">{{ ed.host.name }}</a>.{% endif %}
           </p>
           {%- if nimg == 0 %}
