@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <meta name="description" content="WoAIS2 — Keynotes" />
+  <meta name="description" content="WoAIS2 - Keynotes" />
   <meta name="author" content="" />
-  <title>WoAIS2 — Keynotes</title>
+  <title>WoAIS2 - Keynotes</title>
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <script src="https://use.fontawesome.com/releases/v5.15.4/js/all.js" crossorigin="anonymous"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.5.5/css/simple-line-icons.min.css"
@@ -83,20 +83,14 @@
     <div class="container px-4 px-lg-5">
       <h1 class="mb-4">Keynotes</h1>
 
-      <div class="alert alert-warning" role="alert">
-        <strong>Note:</strong> The industry keynote (keynote 2) is <strong>to be announced</strong>.
-        Its slot is reserved in the <a href="program.html">preliminary program</a> and this page will
-        be updated once the speaker is confirmed.
-      </div>
-
-      <h3 id="k1">Keynote 1 &mdash; Performance Still Matters: From Serverless Functions to AI Agents</h3>
+      <h3 id="k1">Keynote 1 - Performance Still Matters: From Serverless Functions to AI Agents</h3>
 
       <p class="lead">
-        <strong>Marcin Copik</strong> &mdash; Scalable Parallel Computing Laboratory (SPCL), ETH Z&uuml;rich
+        <strong>Marcin Copik</strong> - Scalable Parallel Computing Laboratory (SPCL), ETH Z&uuml;rich
       </p>
 
       <p class="lead">
-        <strong>WoAIS Session 1, 8:40&ndash;9:20 (35 min talk + 5 min Q&amp;A)</strong>
+        <strong>WoAIS Session 1, 8:40-9:20 (35 min talk + 5 min Q&amp;A)</strong>
       </p>
 
       <p class="lead"><strong>Abstract</strong></p>
@@ -144,14 +138,69 @@
 
       <hr class="bg-dark border-2 border-top border-dark mb-5 mt-5" />
 
-      <h3 id="k2">Keynote 2 &mdash; to be announced</h3>
+      <h3 id="k2">Keynote 2 - You Can&rsquo;t Optimize What You Can&rsquo;t See: Letting the
+        platform decide when, where, and how agents run</h3>
 
       <p class="lead">
-        <strong>WoAIS Session 4, 15:55&ndash;16:35 (35 min talk + 5 min Q&amp;A)</strong>
+        <strong>Tarun Gopinath</strong> and <strong>Atul Kulkarni</strong> - Amazon
       </p>
 
       <p class="lead">
-        Industry keynote. Speaker, title and abstract to be announced.
+        <strong>WoAIS Session 4, 15:55-16:35 (35 min talk + 5 min Q&amp;A)</strong>
+        - presented remotely
+      </p>
+
+      <p class="lead">
+        <a class="btn btn-outline-dark btn-sm"
+           href="presentations/WoAIS2026_Keynote_Slides.pdf">Slides [PDF]</a>
+      </p>
+
+      <p class="lead"><strong>Abstract</strong></p>
+
+      <p>
+        Every era of computing has taken a decision away from the programmer and handed it to the
+        platform: time-sharing, virtual memory, relational databases, RPC, MapReduce, serverless.
+        Each step depended on an abstraction that made something visible to the system. Agents are
+        next. Today the programmer hard-codes when an agent runs (now or later, which price tier),
+        where it runs (streaming, durable, or batch), and how inference is submitted. Today&rsquo;s
+        frameworks treat each LLM call as an opaque, blocking operation.
+      </p>
+
+      <p>
+        We argue for six constructs that make agents optimizable: a typed workflow graph, inference
+        as a first-class node, explicit side effects, safe suspension points, substrate bindings
+        that work like compiler backends, and a declared objective in place of a chosen execution
+        mode. The constructs come from two published papers,
+        &ldquo;Substrate-Portable Execution for Production LLM Workflows&rdquo; (Middleware 2026)
+        and &ldquo;Now or Later&rdquo; (NeurIPS 2026 AgenticOS Workshop). We share what production
+        taught us running them under Alexa Shopping, Amazon&rsquo;s conversational shopping
+        assistant. One agent definition now serves real-time, background, and offline evaluation
+        workloads. Moving between substrates did not change quality. Tokens dominate cost.
+        Portability is not the same as operational equivalence. We close with an agenda of open
+        problems for the community.
+      </p>
+
+      <p class="lead"><strong>Biographies</strong></p>
+
+      <p>
+        <strong>Tarun Gopinath</strong> is a Senior Principal Engineer at Amazon with 20 years of
+        experience architecting and building large-scale distributed systems and middleware
+        infrastructure. His work spans distributed transaction processing, large-scale crawling and
+        information extraction, privacy-centric middleware, and scalable AI systems. He currently
+        leads the architecture of large-scale agentic systems powered by large language models for
+        Alexa Shopping. His technical interests include distributed systems, middleware
+        architectures, data privacy, and scalable AI infrastructure.
+      </p>
+
+      <p>
+        <strong>Atul Kulkarni</strong> is a Senior Engineering Manager at Amazon with over 20 years
+        of experience building large-scale distributed systems, data platforms, and AI systems. His
+        work spans trillion-event data processing, machine learning and natural language processing,
+        real-time product question answering, and LLM agent orchestration. As a founding engineering
+        leader of Alexa Shopping, Amazon&rsquo;s conversational shopping assistant, he leads the
+        orchestration platform for prompt selection, evidence retrieval, tool access, routing, and
+        answer generation. His technical interests include agent orchestration, inference
+        scheduling, distributed systems, and safety controls for agent actions.
       </p>
     </div>
   </section>
