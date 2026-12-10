@@ -131,10 +131,13 @@
       <p class="mb-5">
         <a class="btn btn-primary" href="{{ current.url | append: 'program.html' | relative_url }}">Program</a>
         {%- comment -%}
-          Matches the edition page: papers are decided, demo slots are still open,
-          so this points at the CFP's "Other submissions" section rather than its top.
+          Registration, not a call for submissions: the WoAIS2 CFP has closed, papers
+          are decided, and no demo proposals were received so there are no demo slots
+          (see woais2/demos.html). Points at the edition page's registration section
+          rather than straight at the form, so the free/remote vs. in-person
+          conditions are read first.
         {%- endcomment -%}
-        <a class="btn btn-outline-secondary ms-2" href="{{ current.url | append: 'cfp/index.html#other' | relative_url }}">Call for Demos</a>
+        <a class="btn btn-outline-secondary ms-2" href="{{ current.url | append: 'index.html#register' | relative_url }}">Register</a>
         {%- if current.host %}
         <a class="btn btn-link ms-2" href="{{ current.host.url }}">{{ current.host.name }}</a>
         {%- endif %}
